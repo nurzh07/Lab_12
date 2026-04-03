@@ -1,112 +1,84 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+import { View, Text, StyleSheet } from 'react-native';
+import { AdaptiveLayout, FeatureCard, StatsRow } from '@/src/components/AdaptiveLayout';
+import { ResponsiveHeader, ResponsiveContainer } from '@/src/components/ResponsiveHeader';
 
 export default function TabTwoScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
+    <View style={styles.container}>
+      <ResponsiveHeader
+        title="Lab 12 Features"
+        leftAction={{
+          icon: '←',
+          onPress: () => alert('Back')
+        }}
+      />
+      <ResponsiveContainer>
+        <AdaptiveLayout
+          content={
+            <View>
+              <StatsRow
+                stats={[
+                  { label: 'Tasks', value: '3' },
+                  { label: 'Points', value: '100' },
+                  { label: 'Status', value: '✓' }
+                ]}
+              />
+
+              <FeatureCard
+                icon="📐"
+                title="Flexbox Layouts"
+                description="Responsive grid and adaptive layouts using React Native Flexbox"
+                variant="primary"
+              />
+
+              <FeatureCard
+                icon="📱"
+                title="Responsive Design"
+                description="Automatic adaptation for phone, tablet, and landscape orientations"
+                variant="secondary"
+              />
+
+              <FeatureCard
+                icon="🛡️"
+                title="Safe Area Handling"
+                description="Proper notch and safe area support for all devices"
+                variant="accent"
+              />
+
+              <Text style={styles.sectionTitle}>Implemented Components</Text>
+              <Text style={styles.description}>✓ GridLayout - Responsive grid system</Text>
+              <Text style={styles.description}>✓ ResponsiveHeader - Safe area header</Text>
+              <Text style={styles.description}>✓ AdaptiveLayout - Adaptive layouts</Text>
+              <Text style={styles.description}>✓ Card - Content cards</Text>
+              <Text style={styles.description}>✓ FeatureCard - Feature display</Text>
+              <Text style={styles.description}>✓ StatsRow - Statistics display</Text>
+            </View>
+          }
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+      </ResponsiveContainer>
+    </View>
   );
 }
 
+
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: '#2F2F2F', // Темно-серый фон
   },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#FFD700', // Золотой заголовок
+    marginTop: 20,
+    marginBottom: 12,
+    fontFamily: 'serif',
+    textAlign: 'center',
+  },
+  description: {
+    fontSize: 14,
+    color: '#FFFFFF', // Белый текст
+    marginBottom: 6,
+    fontFamily: 'serif',
   },
 });
